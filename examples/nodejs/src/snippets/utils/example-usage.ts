@@ -7,7 +7,7 @@ Usage:
 Categories & subcommands:
   scan <barcode | document  | check | credit_card | document_data_extractor  | medical_certificate | mrz | ocr | text_pattern  | vin>
   analyze <analyze_multi_page | crop_analyze>
-  enhance <straighten_document | cleanup_document>
+  enhance <straighten_document | straighten_document_with_prior_corners | cleanup_document>
   parse <mrz  | barcode_doc>
 
 Flags:
@@ -23,6 +23,7 @@ Examples:
   npx ts-node src/index.ts analyze analyze_multi_page --file files/doc.pdf --license <KEY>
   npx ts-node src/index.ts analyze crop_analyze --file images/doc.jpg --save out/crop.jpg --license <KEY>
   npx ts-node src/index.ts enhance straighten_document --file images/doc.jpg --license <KEY>
+  npx ts-node src/index.ts enhance straighten_document_with_prior_corners --file images/doc.jpg --license <KEY>
   npx ts-node src/index.ts enhance cleanup_document --file ../../test-scripts/test-images/highlighted.png --mask ../../test-scripts/test-images/highlighted_mask_001.png --save out/cleaned.jpg --license <KEY>
   npx ts-node src/index.ts parse mrz --text "P<UTOERIKSSON<<ANNA<MARIA<<<<<<" --license <KEY>
 `);

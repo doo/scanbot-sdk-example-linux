@@ -10,8 +10,6 @@ export class DocumentCleanupSnippet {
     );
     await using result = await cleanup.run(mask);
 
-    console.log("Document cleanup status: " + result.status);
-
     const originalInfo = await image.imageInfo();
     const cleanedInfo = await result.image.imageInfo();
 

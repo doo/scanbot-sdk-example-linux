@@ -105,6 +105,11 @@ async function main(): Promise<void> {
             await DocumentStraightenerSnippet.run(image);
             break;
           }
+          case "straighten_document_with_prior_corners": {
+            const image = await ScanbotSDK.ImageRef.fromPath(file);
+            await DocumentStraightenerSnippet.runWithPriorCorners(image);
+            break;
+          }
           case "cleanup_document":
             if (!mask) { printUsage(); return; }
             await DocumentCleanupSnippet.run(file, mask, save);
