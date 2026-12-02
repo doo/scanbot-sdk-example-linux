@@ -23,6 +23,7 @@
 #include <snippets/document/crop_and_analyze.h>
 #include <snippets/document/document_cleanup.h>
 #include <snippets/document/document_straightener.h>
+#include <snippets/document/document_straightener_with_prior_corners.h>
 
 #include <snippets/live/live_barcode.h>
 

@@ -18,6 +18,7 @@ import { AnalyzeMultiPageSnippet } from "./snippets/document/analyze-multipage";
 import { CropAndAnalyzeSnippet } from "./snippets/document/crop-analyze";
 import { DocumentCleanupSnippet } from "./snippets/document/document-cleanup";
 import { DocumentStraightenerSnippet } from "./snippets/document/document-straightener";
+import { DocumentStraightenerWithPriorCornersSnippet } from "./snippets/document/document-straightener-with-prior-corners";
 
 async function awaitPromise(promise: Promise<void>, maxAwaitTimeMs: number = 60 * 1000): Promise<void> {
   const timer = setTimeout(() => {
@@ -107,7 +108,7 @@ async function main(): Promise<void> {
           }
           case "straighten_document_with_prior_corners": {
             const image = await ScanbotSDK.ImageRef.fromPath(file);
-            await DocumentStraightenerSnippet.runWithPriorCorners(image);
+            await DocumentStraightenerWithPriorCornersSnippet.run(image);
             break;
           }
           case "cleanup_document":

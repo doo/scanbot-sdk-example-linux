@@ -85,7 +85,7 @@ public class ScanbotSDKExample {
                         break;
                     case "straighten_document_with_prior_corners":
                         try (ImageRef image = Utils.createImageRef(file, resource)) {
-                            DocumentStraightenerSnippet.runWithPriorCorners(image);
+                            DocumentStraightenerWithPriorCornersSnippet.run(image);
                         }
                         break;
                     case "cleanup_document":
