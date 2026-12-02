@@ -2,6 +2,7 @@ import sys
 import scanbotsdk
 
 from snippets.document.document_straightener import straighten_document
+from snippets.document.document_straightener_with_prior_corners import straighten_document_with_prior_corners
 from snippets.document.analyze_multi_page import analyze_multi_page
 from snippets.document.crop_and_analyze import crop_and_analyze
 from snippets.document.document_cleanup import cleanup_document
@@ -74,6 +75,9 @@ def main():
         if subcommand == "straighten_document":
             with create_image_ref(file_path) as image:
                 straighten_document(image)
+        elif subcommand == "straighten_document_with_prior_corners":
+            with create_image_ref(file_path) as image:
+                straighten_document_with_prior_corners(image)
         elif subcommand == "cleanup_document":
             if not mask_path: print_usage(); return
             cleanup_document(file_path, mask_path, save_path)

@@ -36,7 +36,7 @@ test-scripts/
 
 ```bash
 export SCANBOT_LICENSE="your-license-key-here"
-export SDK_VERSION=0.1000.4
+export SDK_VERSION=0.1100.3
 ```
 
 ### 2. Build Test Container

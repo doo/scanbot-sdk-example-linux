@@ -27,9 +27,12 @@ scanbotsdk_error_code_t straighten_document(scanbotsdk_image_t *image) {
     if (ec != SCANBOTSDK_OK) { fprintf(stderr, "aspect_ratio_create(3:4): %d: %s\n", ec, error_message(ec)); goto cleanup; }
 
     ec = scanbotsdk_document_straightening_parameters_create(
+        0.03,
         SCANBOTSDK_DOCUMENT_STRAIGHTENING_MODE_STRAIGHTEN,
         aspect_ratios,
         4,
+        SCANBOTSDK_PARTIALLY_VISIBLE_DOCUMENTS_HANDLING_MODE_INPAINTING,
+        false,
         &straightening_params
     );
     if (ec != SCANBOTSDK_OK) { fprintf(stderr, "document_straightening_parameters_create: %d: %s\n", ec, error_message(ec)); goto cleanup; }
@@ -41,8 +44,6 @@ scanbotsdk_error_code_t straighten_document(scanbotsdk_image_t *image) {
         straightener,
         image,
         straightening_params,
-        NULL,
-        0,
         &result
     );
     if (ec != SCANBOTSDK_OK) { fprintf(stderr, "document_straighten: %d: %s\n", ec, error_message(ec)); goto cleanup; }

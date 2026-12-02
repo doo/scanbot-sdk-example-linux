@@ -103,7 +103,7 @@ void print_usage(const char *prog) {
     printf("  medical_certificate | mrz | ocr | text_pattern | vin\n\n");
 
     printf("Available enhance commands:\n");
-    printf("  straighten_document | cleanup_document\n\n");
+    printf("  straighten_document | straighten_document_with_prior_corners | cleanup_document\n\n");
 
     printf("Available analyze commands:\n");
     printf("  analyze_multi_page | crop_analyze\n\n");
@@ -132,6 +132,7 @@ void print_usage(const char *prog) {
     printf("  %s analyze analyze_multi_page --file files/doc.pdf --license <KEY>\n", prog);
     printf("  %s analyze crop_analyze --file images/doc.jpg --save out/crop.jpg --license <KEY>\n", prog);
     printf("  %s enhance straighten_document --file images/doc.jpg --license <KEY>\n", prog);
+    printf("  %s enhance straighten_document_with_prior_corners --file images/doc.jpg --license <KEY>\n", prog);
     printf("  %s enhance cleanup_document --file ../../test-scripts/test-images/highlighted.png --mask ../../test-scripts/test-images/highlighted_mask_001.png --save out/cleaned.jpg --license <KEY>\n", prog);
     printf("  %s parse mrz --text \"P<UTOERIKSSON<<ANNA<MARIA<<<<<<\" --license <KEY>\n", prog);
     printf("  %s live barcode --file images/example.jpg --license <KEY>\n", prog);

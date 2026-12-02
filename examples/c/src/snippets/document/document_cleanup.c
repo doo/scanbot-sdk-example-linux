@@ -12,8 +12,6 @@ scanbotsdk_error_code_t document_cleanup(
     scanbotsdk_document_cleanup_configuration_t *configuration = NULL;
     scanbotsdk_document_cleanup_t *cleanup = NULL;
     scanbotsdk_document_cleanup_result_t *result = NULL;
-    scanbotsdk_document_cleanup_status_t status;
-    const char *status_str = NULL;
 
     scanbotsdk_image_t *cleaned_image = NULL;
     scanbotsdk_image_info_t *original_info = NULL;
@@ -42,20 +40,6 @@ scanbotsdk_error_code_t document_cleanup(
         fprintf(stderr, "document_cleanup_run: %d: %s\n", ec, error_message(ec));
         goto cleanup;
     }
-
-    ec = scanbotsdk_document_cleanup_result_get_status(result, &status);
-    if (ec != SCANBOTSDK_OK) {
-        fprintf(stderr, "document_cleanup_result_get_status: %d: %s\n", ec, error_message(ec));
-        goto cleanup;
-    }
-
-    ec = scanbotsdk_document_cleanup_status_t_to_string(status, &status_str);
-    if (ec != SCANBOTSDK_OK) {
-        fprintf(stderr, "document_cleanup_status_t_to_string: %d: %s\n", ec, error_message(ec));
-        goto cleanup;
-    }
-
-    printf("Document cleanup status: %s\n", status_str);
 
     ec = scanbotsdk_image_info(image, &original_info);
     if (ec != SCANBOTSDK_OK) {

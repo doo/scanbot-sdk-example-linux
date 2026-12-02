@@ -83,6 +83,11 @@ public class ScanbotSDKExample {
                             DocumentStraightenerSnippet.run(image);
                         }
                         break;
+                    case "straighten_document_with_prior_corners":
+                        try (ImageRef image = Utils.createImageRef(file, resource)) {
+                            DocumentStraightenerWithPriorCornersSnippet.run(image);
+                        }
+                        break;
                     case "cleanup_document":
                         if (mask == null && maskResource == null) { ExampleUsage.print(); return; }
                         DocumentCleanupSnippet.run(file, resource, mask, maskResource, save);

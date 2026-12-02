@@ -21,7 +21,7 @@ public class DocumentStraightenerSnippet {
 
         try (
             DocumentStraightener straightener = new DocumentStraightener();
-            DocumentStraighteningResult result = straightener.run(image, params, List.of())
+            DocumentStraighteningResult result = straightener.run(image, params)
         ) {
             // The straightened image can be accessed via result.getStraightenedImage() and saved or further processed as needed.
         }

@@ -41,7 +41,7 @@ on:
 
 # Global environment variables
 env:
-  SDK_VERSION: '0.1000.4'
+  SDK_VERSION: '0.1100.3'
 
 jobs:
   test-x86_64:

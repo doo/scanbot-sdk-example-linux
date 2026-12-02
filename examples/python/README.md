@@ -147,6 +147,7 @@ python main.py scan barcode --file images/example.jpg --license <KEY>
 python main.py analyze analyze_multi_page --file files/doc.pdf --license <KEY>
 python main.py analyze crop_analyze --file images/doc.jpg --save out/crop.jpg --license <KEY>
 python main.py enhance straighten_document --file images/doc.jpg --license <KEY>
+python main.py enhance straighten_document_with_prior_corners --file images/doc.jpg --license <KEY>
 python main.py enhance cleanup_document --file ../../test-scripts/test-images/highlighted.png --mask ../../test-scripts/test-images/highlighted_mask_001.png --save out/cleaned.jpg --license <KEY>
 python main.py parse mrz --text "P<UTOERIKSSON<<ANNA<MARIA<<<<<<" --license <KEY>
 python main.py live barcode --device "0" --license <KEY>
