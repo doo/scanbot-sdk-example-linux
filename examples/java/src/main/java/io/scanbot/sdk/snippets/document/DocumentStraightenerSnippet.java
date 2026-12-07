@@ -7,9 +7,10 @@ import io.scanbot.sdk.documentscanner.DocumentStraighteningParameters;
 import io.scanbot.sdk.documentscanner.DocumentStraighteningResult;
 import io.scanbot.sdk.geometry.AspectRatio;
 import io.scanbot.sdk.image.ImageRef;
+import io.scanbot.sdk.image.SaveImageOptions;
 
 public class DocumentStraightenerSnippet {
-   public static void run(ImageRef image) throws Exception {
+   public static void run(ImageRef image, String savePath) throws Exception {
         DocumentStraighteningParameters params = new DocumentStraighteningParameters();
         params.setStraighteningMode(DocumentStraighteningMode.STRAIGHTEN);
         params.setAspectRatios(List.of(
@@ -24,6 +25,10 @@ public class DocumentStraightenerSnippet {
             DocumentStraighteningResult result = straightener.run(image, params)
         ) {
             // The straightened image can be accessed via result.getStraightenedImage() and saved or further processed as needed.
+            if (savePath != null && result.getStraightenedImage() != null) {
+                result.getStraightenedImage().saveImage(savePath, new SaveImageOptions());
+                System.out.println("Saved straightened image to: " + savePath);
+            }
         }
     }
 }

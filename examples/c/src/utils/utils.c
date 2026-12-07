@@ -85,12 +85,33 @@ const char* get_flag(int argc, char *argv[], const char *flag) {
     return NULL;
 }
 
+bool parse_corners(const char *text, scanbotsdk_pointf_t corners[4]) {
+    if (text == NULL) return false;
+
+    float v[8];
+    int length = 0;
+    int parsed = sscanf(text, "%f,%f,%f,%f,%f,%f,%f,%f%n",
+        &v[0], &v[1], &v[2], &v[3], &v[4], &v[5], &v[6], &v[7], &length);
+    if (parsed != 8 || text[length] != '\0') return false;
+
+    for (int i = 0; i < 8; i++) {
+        if (!(v[i] >= 0.0f && v[i] <= 1.0f)) return false;
+    }
+
+    for (int i = 0; i < 4; i++) {
+        corners[i].x = v[2 * i];
+        corners[i].y = v[2 * i + 1];
+    }
+
+    return true;
+}
+
 void print_usage(const char *prog) {
     printf("Scanbot SDK Example\n\n");
     printf("Usage:\n");
     printf("  %s scan <command> --file <path/to/file.jpg> [--license <KEY>]\n", prog);
     printf("or\n");
-    printf("  %s enhance <command> --file <path/to/file.jpg> [--save <path/to/save.jpg>] [--mask <path/to/mask.jpg>] [--license <KEY>]\n", prog);
+    printf("  %s enhance <command> --file <path/to/file.jpg> [--save <path/to/save.jpg>] [--mask <path/to/mask.jpg>] [--corners <x1,y1,x2,y2,x3,y3,x4,y4>] [--license <KEY>]\n", prog);
     printf("or\n");
     printf("  %s analyze <command> --file <path/to/file.jpg> [--save <path/to/save.jpg>] [--license <KEY>]\n", prog);
     printf("or\n");
@@ -122,7 +143,9 @@ void print_usage(const char *prog) {
         "to an actual camera or live video feed.\n");
 
     printf("Note:\n");
-    printf("  The --save argument is optional and used with analyze/crop_analyze and enhance/cleanup_document.\n");
+    printf("  The --save argument is optional and used with analyze/crop_analyze and all enhance commands.\n");
+    printf("  The --corners argument is required for enhance/straighten_document_with_prior_corners.\n");
+    printf("  \tDocument corners normalized to [0, 1], clockwise from top-left.\n");
     printf("  The --mask argument is required for enhance/cleanup_document.\n");
     printf("  The --license argument is optional. If not provided, the program will\n");
     printf("  \tcheck the placeholder <SCANBOTSDK-LICENSE> in main.c\n");
@@ -131,8 +154,8 @@ void print_usage(const char *prog) {
     printf("  %s scan barcode --file images/example.jpg --license <KEY>\n", prog);
     printf("  %s analyze analyze_multi_page --file files/doc.pdf --license <KEY>\n", prog);
     printf("  %s analyze crop_analyze --file images/doc.jpg --save out/crop.jpg --license <KEY>\n", prog);
-    printf("  %s enhance straighten_document --file images/doc.jpg --license <KEY>\n", prog);
-    printf("  %s enhance straighten_document_with_prior_corners --file images/doc.jpg --license <KEY>\n", prog);
+    printf("  %s enhance straighten_document --file images/doc.jpg --save out/straightened.jpg --license <KEY>\n", prog);
+    printf("  %s enhance straighten_document_with_prior_corners --file images/doc.jpg --corners 0.05,0.05,0.95,0.05,0.95,0.95,0.05,0.95 --save out/straightened.jpg --license <KEY>\n", prog);
     printf("  %s enhance cleanup_document --file ../../test-scripts/test-images/highlighted.png --mask ../../test-scripts/test-images/highlighted_mask_001.png --save out/cleaned.jpg --license <KEY>\n", prog);
     printf("  %s parse mrz --text \"P<UTOERIKSSON<<ANNA<MARIA<<<<<<\" --license <KEY>\n", prog);
     printf("  %s live barcode --file images/example.jpg --license <KEY>\n", prog);

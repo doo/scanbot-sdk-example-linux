@@ -13,4 +13,7 @@ void print_usage(const char *prog);
 
 const char* get_flag(int argc, char *argv[], const char *flag);
 
+// Parses "x1,y1,x2,y2,x3,y3,x4,y4" with values in [0, 1].
+bool parse_corners(const char *text, scanbotsdk_pointf_t corners[4]);
+
 #endif

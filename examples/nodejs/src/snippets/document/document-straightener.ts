@@ -2,7 +2,7 @@ import * as ScanbotSDK from "scanbotsdk";
 import { AspectRatio } from "scanbotsdk";
 
 export class DocumentStraightenerSnippet {
-  public static async run(image: ScanbotSDK.ImageRef): Promise<void> {
+  public static async run(image: ScanbotSDK.ImageRef, savePath?: string): Promise<void> {
     var params = new ScanbotSDK.DocumentStraighteningParameters();
     params.straighteningMode = "STRAIGHTEN";
     params.aspectRatios =[
@@ -18,5 +18,9 @@ export class DocumentStraightenerSnippet {
     await using result = await straightener.run(image, params);
 
     // The straightened image can be accessed via result.straightenedImage and saved or further processed as needed.
+    if (savePath && result.straightenedImage) {
+      await result.straightenedImage.saveImage(savePath, new ScanbotSDK.SaveImageOptions());
+      console.log("Saved straightened image to: " + savePath);
+    }
   }
 }

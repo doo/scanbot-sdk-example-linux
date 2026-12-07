@@ -87,7 +87,7 @@ The example supports five modes: **scan**, **analyze**, **enhance**, **parse**, 
 ```bash
 ./scanbotsdk_example scan <subcommand> --file <path/to/file.jpg> [--license <KEY>]
 ./scanbotsdk_example analyze <subcommand> --file <path/to/file.jpg> [--save <out.jpg>] [--license <KEY>]
-./scanbotsdk_example enhance <subcommand> --file <path/to/file.jpg> [--save <out.jpg>] [--mask <path/to/mask.jpg>] [--license <KEY>]
+./scanbotsdk_example enhance <subcommand> --file <path/to/file.jpg> [--save <out.jpg>] [--mask <path/to/mask.jpg>] [--corners <x1,y1,x2,y2,x3,y3,x4,y4>] [--license <KEY>]
 ./scanbotsdk_example parse <subcommand> --text "<input>" [--license <KEY>]
 ./scanbotsdk_example live <subcommand> --file <path/to/file.jpg> [--license <KEY>] [--use_tensorrt]
 ```
@@ -97,8 +97,8 @@ The example supports five modes: **scan**, **analyze**, **enhance**, **parse**, 
 ./scanbotsdk_example scan barcode --file images/example.jpg --license <KEY>
 ./scanbotsdk_example analyze analyze_multi_page --file files/doc.pdf --license <KEY>
 ./scanbotsdk_example analyze crop_analyze --file images/doc.jpg --save out/crop.jpg --license <KEY>
-./scanbotsdk_example enhance straighten_document --file images/doc.jpg --license <KEY>
-./scanbotsdk_example enhance straighten_document_with_prior_corners --file images/doc.jpg --license <KEY>
+./scanbotsdk_example enhance straighten_document --file images/doc.jpg --save out/straightened.jpg --license <KEY>
+./scanbotsdk_example enhance straighten_document_with_prior_corners --file images/doc.jpg --corners 0.05,0.05,0.95,0.05,0.95,0.95,0.05,0.95 --save out/straightened.jpg --license <KEY>
 ./scanbotsdk_example enhance cleanup_document --file ../../test-scripts/test-images/highlighted.png --mask ../../test-scripts/test-images/highlighted_mask_001.png --save out/cleaned.jpg --license <KEY>
 ./scanbotsdk_example parse mrz --text "P<UTOERIKSSON<<ANNA<MARIA<<<<<<" --license <KEY>
 ./scanbotsdk_example live barcode --file images/example.jpg --license <KEY>

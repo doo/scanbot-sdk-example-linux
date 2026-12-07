@@ -1,6 +1,9 @@
+import os
+from typing import Optional
+
 from scanbotsdk import *
 
-def straighten_document(image: ImageRef):
+def straighten_document(image: ImageRef, save_path: Optional[str] = None):
     params = DocumentStraighteningParameters()
     params.straightening_mode = DocumentStraighteningMode.STRAIGHTEN
     params.aspect_ratios = [
@@ -14,3 +17,6 @@ def straighten_document(image: ImageRef):
     result: DocumentStraighteningResult = straightener.run(image=image, parameters=params)
 
     # The straightened image can be accessed via result.straightened_image and saved or further processed as needed.
+    if save_path and result.straightened_image:
+        result.straightened_image.save_image(save_path, SaveImageOptions())
+        print(f"Saved straightened image to: {os.path.abspath(save_path)}")

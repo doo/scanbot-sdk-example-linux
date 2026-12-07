@@ -29,6 +29,7 @@ public class ScanbotSDKExample {
         final String save     = f.get("--save");
         final String mask     = f.get("--mask");
         final String maskResource = f.get("--mask-resource");
+        final String corners  = f.get("--corners");
         final String text     = f.get("--text");
         final String license  = f.get("--license");
 
@@ -80,12 +81,14 @@ public class ScanbotSDKExample {
                 switch (subcommand) {
                     case "straighten_document":
                         try (ImageRef image = Utils.createImageRef(file, resource)) {
-                            DocumentStraightenerSnippet.run(image);
+                            DocumentStraightenerSnippet.run(image, save);
                         }
                         break;
                     case "straighten_document_with_prior_corners":
+                        var priorCorners = Utils.parseCorners(corners);
+                        if (priorCorners == null) { ExampleUsage.print(); return; }
                         try (ImageRef image = Utils.createImageRef(file, resource)) {
-                            DocumentStraightenerWithPriorCornersSnippet.run(image);
+                            DocumentStraightenerWithPriorCornersSnippet.run(image, priorCorners, save);
                         }
                         break;
                     case "cleanup_document":

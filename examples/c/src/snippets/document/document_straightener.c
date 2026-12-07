@@ -4,13 +4,14 @@
 #include <snippets/document/document_straightener.h>
 #include <utils/utils.h>
 
-scanbotsdk_error_code_t straighten_document(scanbotsdk_image_t *image) {
+scanbotsdk_error_code_t straighten_document(scanbotsdk_image_t *image, const char *save_path) {
     scanbotsdk_error_code_t ec = SCANBOTSDK_OK;
 
     scanbotsdk_document_straightening_result_t *result = NULL;
     scanbotsdk_document_straightening_parameters_t *straightening_params = NULL;
     scanbotsdk_document_straightener_t *straightener = NULL;
     scanbotsdk_image_t *straightened_image = NULL;
+    scanbotsdk_save_image_options_t *save_options = NULL;
 
     scanbotsdk_aspect_ratio_t *aspect_ratios[4] = {0};
 
@@ -53,11 +54,21 @@ scanbotsdk_error_code_t straighten_document(scanbotsdk_image_t *image) {
 
     if (straightened_image == NULL) {
         fprintf(stderr, "No straightened image returned.\n");
+        goto cleanup;
     }
 
-    /* straightened_image can be saved or processed further here */
+    if (save_path && save_path[0] != '\0') {
+        ec = scanbotsdk_save_image_options_create_with_defaults(&save_options);
+        if (ec != SCANBOTSDK_OK) { fprintf(stderr, "save_image_options_create_with_defaults: %d: %s\n", ec, error_message(ec)); goto cleanup; }
+
+        ec = scanbotsdk_image_save(straightened_image, save_path, save_options);
+        if (ec != SCANBOTSDK_OK) { fprintf(stderr, "image_save: %d: %s\n", ec, error_message(ec)); goto cleanup; }
+
+        printf("Saved straightened image to: %s\n", save_path);
+    }
 
 cleanup:
+    scanbotsdk_save_image_options_free(save_options);
     scanbotsdk_document_straightener_free(straightener);
     scanbotsdk_document_straightening_result_free(result);
     scanbotsdk_document_straightening_parameters_free(straightening_params);

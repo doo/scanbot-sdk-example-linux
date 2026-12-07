@@ -7,24 +7,22 @@ import io.scanbot.sdk.documentscanner.DocumentStraighteningParameters;
 import io.scanbot.sdk.documentscanner.DocumentStraighteningResult;
 import io.scanbot.sdk.geometry.PointF;
 import io.scanbot.sdk.image.ImageRef;
+import io.scanbot.sdk.image.SaveImageOptions;
 
 public class DocumentStraightenerWithPriorCornersSnippet {
-    public static void run(ImageRef image) throws Exception {
-        // Apriori known document corners, normalized to [0, 1] and given clockwise:
-        // top-left, top-right, bottom-right, bottom-left.
-        // Provide them only if known with high confidence (e.g. from a user interaction).
-        List<PointF> priorCorners = List.of(
-            new PointF(0.05f, 0.05f),
-            new PointF(0.95f, 0.05f),
-            new PointF(0.95f, 0.95f),
-            new PointF(0.05f, 0.95f)
-        );
-
+    // Document corners known in advance, normalized to [0, 1] and given clockwise:
+    // top-left, top-right, bottom-right, bottom-left.
+    // Provide them only if known with high confidence (e.g. from a user interaction).
+    public static void run(ImageRef image, List<PointF> priorCorners, String savePath) throws Exception {
         try (
             DocumentStraightener straightener = new DocumentStraightener();
             DocumentStraighteningResult result = straightener.runWithPriorCorners(image, priorCorners, new DocumentStraighteningParameters())
         ) {
             // The straightened image can be accessed via result.getStraightenedImage() and saved or further processed as needed.
+            if (savePath != null && result.getStraightenedImage() != null) {
+                result.getStraightenedImage().saveImage(savePath, new SaveImageOptions());
+                System.out.println("Saved straightened image to: " + savePath);
+            }
         }
     }
 }

@@ -2,12 +2,15 @@ package io.scanbot.sdk.utils;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import io.scanbot.sdk.genericdocument.Field;
 import io.scanbot.sdk.genericdocument.GenericDocument;
 import io.scanbot.sdk.genericdocument.GenericDocumentType;
+import io.scanbot.sdk.geometry.PointF;
 import io.scanbot.sdk.image.BufferImageLoadOptions;
 import io.scanbot.sdk.image.ImageRef;
 import io.scanbot.sdk.image.PathImageLoadOptions;
@@ -58,6 +61,30 @@ public class Utils {
         for (GenericDocument child : doc.getChildren()) {
             printGenericDocument(child);
         }
+    }
+
+    // Parses "x1,y1,x2,y2,x3,y3,x4,y4" with values in [0, 1]. Returns null if invalid.
+    public static List<PointF> parseCorners(String text) {
+        if (text == null) return null;
+
+        String[] parts = text.split(",", -1);
+        if (parts.length != 8) return null;
+
+        float[] values = new float[8];
+        for (int i = 0; i < 8; i++) {
+            try {
+                values[i] = Float.parseFloat(parts[i]);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+            if (!(values[i] >= 0f && values[i] <= 1f)) return null;
+        }
+
+        List<PointF> corners = new ArrayList<>();
+        for (int i = 0; i < 8; i += 2) {
+            corners.add(new PointF(values[i], values[i + 1]));
+        }
+        return corners;
     }
 
     public static Map<String, String> parseFlags(String[] a) {
