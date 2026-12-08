@@ -15,6 +15,8 @@ def straighten_document_with_prior_corners(image: ImageRef, prior_corners: List[
         parameters=DocumentStraighteningParameters(),
     )
 
+    print(f"Detection status: {result.status.name}")
+
     # The straightened image can be accessed via result.straightened_image and saved or further processed as needed.
     if save_path and result.straightened_image:
         result.straightened_image.save_image(save_path, SaveImageOptions())

@@ -16,6 +16,8 @@ export class DocumentStraightenerWithPriorCornersSnippet {
       new ScanbotSDK.DocumentStraighteningParameters()
     );
 
+    console.log("Detection status: " + result.status);
+
     // The straightened image can be accessed via result.straightenedImage and saved or further processed as needed.
     if (savePath && result.straightenedImage) {
       await result.straightenedImage.saveImage(savePath, new ScanbotSDK.SaveImageOptions());

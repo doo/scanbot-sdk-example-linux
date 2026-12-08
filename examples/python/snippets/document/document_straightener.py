@@ -16,6 +16,8 @@ def straighten_document(image: ImageRef, save_path: Optional[str] = None):
     straightener = DocumentStraightener()
     result: DocumentStraighteningResult = straightener.run(image=image, parameters=params)
 
+    print(f"Detection status: {result.status.name}")
+
     # The straightened image can be accessed via result.straightened_image and saved or further processed as needed.
     if save_path and result.straightened_image:
         result.straightened_image.save_image(save_path, SaveImageOptions())

@@ -17,6 +17,8 @@ export class DocumentStraightenerSnippet {
     await using straightener = await ScanbotSDK.DocumentStraightener.create();
     await using result = await straightener.run(image, params);
 
+    console.log("Detection status: " + result.status);
+
     // The straightened image can be accessed via result.straightenedImage and saved or further processed as needed.
     if (savePath && result.straightenedImage) {
       await result.straightenedImage.saveImage(savePath, new ScanbotSDK.SaveImageOptions());

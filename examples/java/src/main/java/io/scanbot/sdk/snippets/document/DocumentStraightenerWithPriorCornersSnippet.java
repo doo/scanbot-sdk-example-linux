@@ -18,6 +18,8 @@ public class DocumentStraightenerWithPriorCornersSnippet {
             DocumentStraightener straightener = new DocumentStraightener();
             DocumentStraighteningResult result = straightener.runWithPriorCorners(image, priorCorners, new DocumentStraighteningParameters())
         ) {
+            System.out.println("Detection status: " + result.getStatus());
+
             // The straightened image can be accessed via result.getStraightenedImage() and saved or further processed as needed.
             if (savePath != null && result.getStraightenedImage() != null) {
                 result.getStraightenedImage().saveImage(savePath, new SaveImageOptions());

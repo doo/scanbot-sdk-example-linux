@@ -24,6 +24,8 @@ public class DocumentStraightenerSnippet {
             DocumentStraightener straightener = new DocumentStraightener();
             DocumentStraighteningResult result = straightener.run(image, params)
         ) {
+            System.out.println("Detection status: " + result.getStatus());
+
             // The straightened image can be accessed via result.getStraightenedImage() and saved or further processed as needed.
             if (savePath != null && result.getStraightenedImage() != null) {
                 result.getStraightenedImage().saveImage(savePath, new SaveImageOptions());

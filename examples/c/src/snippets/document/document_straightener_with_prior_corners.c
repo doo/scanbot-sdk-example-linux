@@ -15,6 +15,8 @@ scanbotsdk_error_code_t straighten_document_with_prior_corners(scanbotsdk_image_
     scanbotsdk_document_straightener_t *straightener = NULL;
     scanbotsdk_image_t *straightened_image = NULL;
     scanbotsdk_save_image_options_t *save_options = NULL;
+    scanbotsdk_document_detection_status_t status;
+    const char *status_str = NULL;
 
     ec = scanbotsdk_document_straightening_parameters_create_with_defaults(&straightening_params);
     if (ec != SCANBOTSDK_OK) { fprintf(stderr, "document_straightening_parameters_create_with_defaults: %d: %s\n", ec, error_message(ec)); goto cleanup; }
@@ -31,6 +33,14 @@ scanbotsdk_error_code_t straighten_document_with_prior_corners(scanbotsdk_image_
         &result
     );
     if (ec != SCANBOTSDK_OK) { fprintf(stderr, "document_straighten_with_prior_corners: %d: %s\n", ec, error_message(ec)); goto cleanup; }
+
+    ec = scanbotsdk_document_straightening_result_get_status(result, &status);
+    if (ec != SCANBOTSDK_OK) { fprintf(stderr, "document_straightening_result_get_status: %d: %s\n", ec, error_message(ec)); goto cleanup; }
+
+    ec = scanbotsdk_document_detection_status_t_to_string(status, &status_str);
+    if (ec != SCANBOTSDK_OK) { fprintf(stderr, "document_detection_status_t_to_string: %d: %s\n", ec, error_message(ec)); goto cleanup; }
+
+    printf("Document Detection status: %s\n", status_str);
 
     ec = scanbotsdk_document_straightening_result_get_straightened_image(result, &straightened_image);
     if (ec != SCANBOTSDK_OK) { fprintf(stderr, "document_straightening_result_get_straightened_image: %d: %s\n", ec, error_message(ec)); goto cleanup; }
