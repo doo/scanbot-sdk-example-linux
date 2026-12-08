@@ -22,8 +22,6 @@ public class DocumentCleanupSnippet {
             DocumentCleanup cleanup = new DocumentCleanup(image, new DocumentCleanupConfiguration());
             DocumentCleanupResult result = cleanup.run(mask)
         ) {
-            System.out.println("Document cleanup status: " + result.getStatus());
-
             ImageInfo originalInfo = image.imageInfo();
             ImageInfo cleanedInfo = result.getImage().imageInfo();
             System.out.printf("Original WxH: %dx%d%n", originalInfo.getWidth(), originalInfo.getHeight());

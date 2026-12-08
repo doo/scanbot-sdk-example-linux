@@ -1,7 +1,7 @@
 import * as ScanbotSDK from "scanbotsdk";
 
 import { printUsage } from "./snippets/utils/example-usage";
-import { parseFlags } from "./snippets/utils/utils";
+import { parseCorners, parseFlags } from "./snippets/utils/utils";
 import { DetectBarcodesSnippet } from "./snippets/barcode/detect-barcodes";
 import { DetectDocumentSnippet } from "./snippets/document/detect-document";
 import { CheckScannerSnippet } from "./snippets/datacapture/check-scanner";
@@ -18,6 +18,7 @@ import { AnalyzeMultiPageSnippet } from "./snippets/document/analyze-multipage";
 import { CropAndAnalyzeSnippet } from "./snippets/document/crop-analyze";
 import { DocumentCleanupSnippet } from "./snippets/document/document-cleanup";
 import { DocumentStraightenerSnippet } from "./snippets/document/document-straightener";
+import { DocumentStraightenerWithPriorCornersSnippet } from "./snippets/document/document-straightener-with-prior-corners";
 
 async function awaitPromise(promise: Promise<void>, maxAwaitTimeMs: number = 60 * 1000): Promise<void> {
   const timer = setTimeout(() => {
@@ -42,6 +43,7 @@ async function main(): Promise<void> {
   const file = flags["--file"] as string | undefined;
   const save = flags["--save"] as string | undefined;
   const mask = flags["--mask"] as string | undefined;
+  const corners = flags["--corners"];
   const text = flags["--text"] as string | undefined;
   const licenseFlag = flags["--license"] as string | undefined;
 
@@ -102,7 +104,14 @@ async function main(): Promise<void> {
         switch (subcommand) {
           case "straighten_document": {
             const image = await ScanbotSDK.ImageRef.fromPath(file);
-            await DocumentStraightenerSnippet.run(image);
+            await DocumentStraightenerSnippet.run(image, save);
+            break;
+          }
+          case "straighten_document_with_prior_corners": {
+            const priorCorners = parseCorners(corners);
+            if (!priorCorners) { printUsage(); return; }
+            const image = await ScanbotSDK.ImageRef.fromPath(file);
+            await DocumentStraightenerWithPriorCornersSnippet.run(image, priorCorners, save);
             break;
           }
           case "cleanup_document":

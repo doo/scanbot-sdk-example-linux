@@ -54,3 +54,13 @@ export function parseFlags(argv: string[]): Record<string, string | true> {
   }
   return res;
 }
+
+// Parses "x1,y1,x2,y2,x3,y3,x4,y4" with values in [0, 1]. Returns undefined if invalid.
+export function parseCorners(text?: string | true): { x: number; y: number }[] | undefined {
+  if (typeof text !== "string") return undefined;
+
+  const values = text.split(",").map((v) => (v.trim() === "" ? NaN : Number(v)));
+  if (values.length !== 8 || !values.every((v) => v >= 0 && v <= 1)) return undefined;
+
+  return [0, 2, 4, 6].map((i) => ({ x: values[i]!, y: values[i + 1]! }));
+}

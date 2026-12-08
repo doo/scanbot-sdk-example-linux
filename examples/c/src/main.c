@@ -23,6 +23,7 @@
 #include <snippets/document/crop_and_analyze.h>
 #include <snippets/document/document_cleanup.h>
 #include <snippets/document/document_straightener.h>
+#include <snippets/document/document_straightener_with_prior_corners.h>
 
 #include <snippets/live/live_barcode.h>
 
@@ -37,6 +38,7 @@ int main(int argc, char *argv[]) {
     const char *file_path  = get_flag(argc, argv, "--file");
     const char *save_path  = get_flag(argc, argv, "--save");
     const char *mask_path  = get_flag(argc, argv, "--mask");
+    const char *corners_input = get_flag(argc, argv, "--corners");
     const char *text_input = get_flag(argc, argv, "--text");
     const char *license_arg = get_flag(argc, argv, "--license");
     bool use_tensor_rt = get_flag(argc, argv, "--use_tensorrt") != NULL; // live only, tensor rt accelerator
@@ -79,7 +81,16 @@ int main(int argc, char *argv[]) {
             ec = load_image_from_path(file_path, &image);
             if (ec != SCANBOTSDK_OK) goto cleanup;
 
-            ec = straighten_document(image);
+            ec = straighten_document(image, save_path);
+        }
+        else if (strcmp(command, "straighten_document_with_prior_corners") == 0) {
+            scanbotsdk_pointf_t prior_corners[4];
+            if (!parse_corners(corners_input, prior_corners)) { print_usage(argv[0]); ec = SCANBOTSDK_ERROR_INVALID_ARGUMENT; goto cleanup; }
+
+            ec = load_image_from_path(file_path, &image);
+            if (ec != SCANBOTSDK_OK) goto cleanup;
+
+            ec = straighten_document_with_prior_corners(image, prior_corners, save_path);
         }
         else if (strcmp(command, "cleanup_document") == 0) {
             if (!mask_path) { print_usage(argv[0]); ec = SCANBOTSDK_ERROR_INVALID_ARGUMENT; goto cleanup; }
